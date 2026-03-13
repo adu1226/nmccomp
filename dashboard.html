@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<title>NMC Smart Complaint Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+/* BACKGROUND */
+
+body{
+
+background-image:url("https://upload.wikimedia.org/wikipedia/commons/2/2f/Nagpur_City.jpg");
+background-size:cover;
+background-position:center;
+min-height:100vh;
+
+}
+
+/* DARK OVERLAY */
+
+body::before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+z-index:-1;
+}
+
+/* HEADER */
+
+.header{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 40px;
+
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(8px);
+
+color:white;
+}
+
+.header h2{
+
+font-size:28px;
+letter-spacing:1px;
+
+}
+
+.header span{
+
+color:#ffcc00;
+font-weight:bold;
+
+}
+
+/* CONTAINER */
+
+.container{
+
+width:90%;
+margin:auto;
+margin-top:30px;
+
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(10px);
+
+padding:30px;
+border-radius:15px;
+
+}
+
+/* STATS */
+
+.stats{
+
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+margin-bottom:25px;
+
+}
+
+.card{
+
+flex:1;
+min-width:220px;
+
+padding:25px;
+
+border-radius:12px;
+color:white;
+
+text-align:center;
+
+font-size:20px;
+
+background:linear-gradient(135deg,#ff6a00,#ee0979);
+
+box-shadow:0 6px 15px rgba(0,0,0,0.3);
+
+transition:0.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-5px);
+
+}
+
+/* BUTTONS */
+
+.btn{
+
+display:inline-block;
+padding:10px 20px;
+
+background:#ff6a00;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:6px;
+
+margin-right:10px;
+
+font-weight:bold;
+
+}
+
+.btn:hover{
+
+background:#ff3c00;
+
+}
+
+.logout{
+
+background:#333;
+
+}
+
+.logout:hover{
+
+background:#000;
+
+}
+
+/* TABLE */
+
+table{
+
+width:100%;
+margin-top:25px;
+
+border-collapse:collapse;
+
+background:white;
+
+border-radius:10px;
+
+overflow:hidden;
+
+box-shadow:0 5px 15px rgba(0,0,0,0.3);
+
+}
+
+table th{
+
+background:#ff6a00;
+
+color:white;
+
+padding:12px;
+
+}
+
+table td{
+
+padding:12px;
+
+text-align:center;
+
+border-bottom:1px solid #ddd;
+
+}
+
+table tr:hover{
+
+background:#f2f2f2;
+
+}
+
+/* STATUS */
+
+.status-pending{
+
+background:#ff9800;
+color:white;
+
+padding:5px 10px;
+
+border-radius:20px;
+
+font-size:13px;
+
+}
+
+.status-solved{
+
+background:green;
+color:white;
+
+padding:5px 10px;
+
+border-radius:20px;
+
+font-size:13px;
+
+}
+
+/* ACTION BUTTON */
+
+.btn-small{
+
+padding:6px 12px;
+
+background:green;
+
+color:white;
+
+text-decoration:none;
+
+border-radius:5px;
+
+font-size:13px;
+
+}
+
+.delete{
+
+background:red;
+
+}
+
+.title{
+
+color:white;
+margin-top:20px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>🏙 NMC Smart Complaint System</h2>
+
+<div>Welcome <span>{{ session.user }}</span></div>
+
+</div>
+
+
+<div class="container">
+
+
+<div class="stats">
+
+<div class="card">
+
+Total Complaints
+
+<h2>{{ total }}</h2>
+
+</div>
+
+<div class="card">
+
+Pending Complaints
+
+<h2>{{ pending }}</h2>
+
+</div>
+
+</div>
+
+
+<a href="/complaint" class="btn">+ New Complaint</a>
+
+<a href="/logout" class="btn logout">Logout</a>
+
+
+<h3 class="title">All Complaints</h3>
+
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Tracking</th>
+
+<th>Area</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+
+{% for c in complaints %}
+
+<tr>
+
+<td>{{ c[0] }}</td>
+
+<td>{{ c[1] }}</td>
+
+<td>{{ c[2] }}</td>
+
+<td>
+
+{% if c[9] == "Pending" %}
+
+<span class="status-pending">Pending</span>
+
+{% else %}
+
+<span class="status-solved">Solved</span>
+
+{% endif %}
+
+</td>
+
+<td>
+
+{% if c[9] == "Pending" %}
+
+<a href="/solve/{{ c[0] }}" class="btn-small">Solve</a>
+
+{% endif %}
+
+<a href="/delete/{{ c[0] }}" class="btn-small delete">Delete</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

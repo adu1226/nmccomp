@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>NMC Admin Dashboard</title>
+
+</head>
+
+<body>
+
+<h2>Admin Dashboard</h2>
+
+Total : {{total}}
+
+<br>
+
+Pending : {{pending}}
+
+<br>
+
+Solved : {{solved}}
+
+<br><br>
+
+<table border="1">
+
+<tr>
+
+<th>ID</th>
+<th>Tracking</th>
+<th>Area</th>
+<th>Department</th>
+<th>Status</th>
+<th>Action</th>
+
+</tr>
+
+{% for c in complaints %}
+
+<tr>
+
+<td>{{c[0]}}</td>
+<td>{{c[1]}}</td>
+<td>{{c[2]}}</td>
+<td>{{c[3]}}</td>
+<td>{{c[5]}}</td>
+
+<td>
+
+<a href="/admin_solve/{{c[0]}}">Solve</a>
+
+<a href="/admin_delete/{{c[0]}}">Delete</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+
+</html>
